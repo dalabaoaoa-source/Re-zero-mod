@@ -1,20 +1,36 @@
+
 name: build
-on: [push, workflow_dispatch]
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v6
-      - run: unzip -o '*.zip'
+
+      - name: Extract source code
+        run: |
+          unzip -o "rezero-1.1.0-my-sources-root.zip" -d .
+          test -f settings.gradle
+          test -f build.gradle
+
       - uses: actions/setup-java@v5
         with:
           java-version: '25'
-          distribution: 'microsoft'
+          distribution: microsoft
+
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.4'
-      - run: gradle build
+
+      - name: Build mod
+        run: gradle build
+
       - uses: actions/upload-artifact@v7
         with:
           name: rezero-jar
-          path: build/libs/
+          path: build/libs/*.jar
