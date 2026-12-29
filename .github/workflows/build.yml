@@ -14,9 +14,9 @@ jobs:
 
       - name: Extract source code
         run: |
-          unzip -o "rezero-1.1.0-my-sources-root.zip" -d .
-          test -f settings.gradle
-          test -f build.gradle
+          unzip -o "rezero-mod-1.1.0-source.zip" -d .
+          test -f "rezero-mod/settings.gradle"
+          test -f "rezero-mod/build.gradle"
 
       - uses: actions/setup-java@v5
         with:
@@ -28,9 +28,10 @@ jobs:
           gradle-version: '9.9.4'
 
       - name: Build mod
+        working-directory: rezero-mod
         run: gradle build
 
       - uses: actions/upload-artifact@v7
         with:
           name: rezero-jar
-          path: build/libs/*.jar
+          path: rezero-mod/build/libs/*.jar
